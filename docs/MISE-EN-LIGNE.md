@@ -6,6 +6,27 @@ Partout ci-dessous, remplacez `coupdemainmauricie.ca` par votre domaine s'il est
 
 ---
 
+## Variante : démarrer sans nom de domaine (adresse `.vercel.app`)
+
+Le site fonctionne avec l'adresse fournie par Vercel (ex. `https://coupdemainmauricie.vercel.app`), avec trois limites :
+
+- **Courriels** : Resend n'envoie à n'importe quelle adresse qu'avec un domaine vérifié. Sans domaine, l'expéditeur `onboarding@resend.dev` n'envoie **qu'à l'adresse de votre compte Resend** : les clients ne reçoivent ni confirmation ni facture, et l'inscription par courriel ne fonctionne que pour vous.
+- **Paiements** : gardez les clés Stripe **test** tant que les clients ne peuvent pas recevoir de courriel. Passez en live en même temps que le domaine.
+- **Référencement** : attendez le domaine pour Google Search Console et la fiche Google Business, sinon il faudra tout refaire.
+
+Réglages pour cette variante :
+
+1. Adresse : utilisez l'adresse **de production** du projet (Vercel → Settings → Domains, sans suite de caractères aléatoires). Les adresses propres à chaque déploiement changent et sont protégées par mot de passe.
+2. Vercel : `NEXT_PUBLIC_SITE_URL` = cette adresse ; `EMAIL_FROM` = `Coup de Main Mauricie <onboarding@resend.dev>` ; `ADMIN_NOTIFICATION_EMAIL` = l'adresse de votre compte Resend ; clés Stripe `sk_test_`/`pk_test_` ; puis redéployez.
+3. Supabase (étape 2) : Site URL et Redirect URLs avec l'adresse `.vercel.app`. SMTP Resend avec l'expéditeur `onboarding@resend.dev`, ou laissez l'envoi intégré de Supabase (il n'envoie qu'aux membres de l'équipe du projet).
+4. Webhook Stripe **en mode test** vers `https://<adresse>.vercel.app/api/stripe/webhook`, avec ses 7 événements ; son `whsec_` va dans Vercel.
+5. Étapes 7 (`cron.sql` avec l'adresse `.vercel.app`) et 8 (compte admin) : inchangées.
+6. Test avec la carte de test `4242 4242 4242 4242` au lieu de la réservation à 1 $.
+
+**Le jour où vous achetez le domaine** : étapes 3 (Resend), 4 (Stripe live, nouveau webhook), 6 (domaine) ; mettez à jour `NEXT_PUBLIC_SITE_URL`, `EMAIL_FROM`, les clés Stripe et le `whsec_` dans Vercel ; changez Site URL et Redirect URLs dans Supabase ; recréez les tâches planifiées avec le nouveau domaine (`select cron.unschedule('expire-bookings'); select cron.unschedule('send-reminders');` puis relancer `cron.sql`) ; faites enfin l'étape 9.
+
+---
+
 ## 0. Avant de commencer
 
 1. **Relisez et validez le contenu** : pages Conditions, Confidentialité, À propos, FAQ, ainsi que les frais d'annulation tardive par service (100 $, 50 $, 50 $, 75 $ actuellement ; modifiables dans Admin → Services).
