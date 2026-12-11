@@ -79,7 +79,13 @@ async function Confirmation({
   }
 
   // Idempotent : si le webhook n'est pas encore arrivé, on enregistre le paiement ici.
-  await fulfillBookingCheckout(session);
+  // Le paiement est confirmé par Stripe : un incident d'enregistrement ne doit jamais
+  // empêcher l'affichage de la confirmation. Le webhook (relancé par Stripe) prendra le relais.
+  try {
+    await fulfillBookingCheckout(session);
+  } catch (error) {
+    console.error("[confirmation] enregistrement du paiement", session.id, error);
+  }
 
   return (
     <div>
