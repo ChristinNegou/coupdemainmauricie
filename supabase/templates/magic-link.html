@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr-CA">
+  <body
+    style="
+      margin: 0;
+      padding: 24px 0;
+      background: #f3f4f6;
+      font-family: Helvetica, Arial, sans-serif;
+      color: #111827;
+    "
+  >
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tr>
+        <td align="center">
+          <table
+            role="presentation"
+            width="560"
+            cellpadding="0"
+            cellspacing="0"
+            style="max-width: 560px; background: #ffffff; border-radius: 8px"
+          >
+            <tr>
+              <td
+                style="
+                  background: #1e40af;
+                  border-radius: 8px 8px 0 0;
+                  padding: 16px 28px;
+                  color: #ffffff;
+                  font-size: 18px;
+                  font-weight: 700;
+                "
+              >
+                Coup de Main Mauricie
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 8px 28px 24px">
+                <h1 style="font-size: 22px; line-height: 28px; margin: 20px 0 12px">
+                  Votre lien de connexion
+                </h1>
+                <p style="font-size: 15px; line-height: 23px; margin: 0 0 16px">
+                  Cliquez sur le bouton pour vous connecter. Ce lien ne fonctionne qu'une fois et
+                  expire bientôt.
+                </p>
+                <p style="margin: 0 0 20px">
+                  <a
+                    href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email"
+                    style="
+                      display: inline-block;
+                      background: #1e40af;
+                      color: #ffffff;
+                      border-radius: 6px;
+                      padding: 12px 20px;
+                      font-size: 15px;
+                      font-weight: 600;
+                      text-decoration: none;
+                    "
+                    >Me connecter</a
+                  >
+                </p>
+                <p style="font-size: 13px; line-height: 20px; color: #4b5563; margin: 0 0 12px">
+                  Vous n'avez pas demandé ce lien ? Ignorez ce courriel : personne ne peut se
+                  connecter sans lui.
+                </p>
+                <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 20px 0 12px" />
+                <p style="font-size: 12px; line-height: 18px; color: #6b7280; margin: 0">
+                  Coup de Main Mauricie, Trois-Rivières. Téléphone : 438-899-3164.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

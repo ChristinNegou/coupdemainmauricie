@@ -1,3 +1,6 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+minimumReleaseAgeExclude:
+  - "@react-email/render@2.3.2"
+  - react-email@6.11.20
