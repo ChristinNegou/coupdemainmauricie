@@ -1,6 +1,7 @@
 import { CircleCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { io } from "next/cache";
 import { Suspense } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -38,6 +39,8 @@ async function Confirmation({
   searchParams: PageProps<"/reservation/confirmee">["searchParams"];
 }) {
   const sessionId = (await searchParams).session_id;
+  // Le SDK Stripe et le client Supabase lisent l'heure (Date.now) : jamais pendant un prérendu.
+  await io();
 
   const session =
     typeof sessionId === "string" && /^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)
